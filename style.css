@@ -333,10 +333,47 @@ body{
   .nav-deliver{ display:none; }
 }
 @media(max-width:600px){
-  .navbar{ grid-template-columns:1fr auto; }
-  .nav-search{ grid-column:1 / -1; grid-row:2; }
-  .navbar{ height:auto; padding:10px 14px; }
-}
+  .navbar{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    height: auto !important;
+    padding: 10px 12px !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .logo-text{ font-size: 22px !important; }
+
+  .nav-right{
+    gap: 4px !important;
+    margin-left: auto !important;
+  }
+
+  /* Mobile la fakt Icon disnar, nav nahi - mhanun jaga vachel */
+  .nav-icon-btn{
+    padding: 8px 7px !important;
+    font-size: 12px !important;
+    gap: 4px !important;
+  }
+
+  .nav-search{
+    order: 3 !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+
+  .nav-search button{
+    width: 44px !important;
+    font-size: 16px !important;
+  }
+
+  .nav-search input{
+    font-size: 14px !important;
+    padding-left: 10px !important;
+  }
+                    }
 /* --- MOBILE FIX --- */
 @media (max-width: 768px) {
     * { box-sizing: border-box; }
