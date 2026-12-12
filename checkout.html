@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><title>Checkout - MediKart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6f5;font-family:Segoe UI, Arial, sans-serif;color:#222}
+.top{background:#0b3d5e;color:#fff;padding:18px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.5px}
+.top span{display:block;font-size:12px;font-weight:400;margin-top:4px;opacity:.9}
+.steps{text-align:center;background:#fff;padding:14px;font-size:14px;color:#777;border-bottom:1px solid #eee}
+.steps b{color:#0b3d5e}
+.wrap{max-width:1020px;margin:24px auto;display:flex;gap:24px;padding:0 20px;align-items:flex-start}
+.card{background:#fff;border-radius:16px;padding:28px;flex:1.5;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.side{flex:1}
+h3{margin:0 0 18px;font-size:17px;letter-spacing:.3px;color:#0b3d5e}
+.off{background:#e6f7ef;color:#0a7a52;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:700;margin-bottom:20px}
+.opt{display:flex;align-items:flex-start;gap:14px;border:1px solid #e5e5e5;border-radius:14px;padding:18px 18px;margin:0 0 14px;cursor:pointer;line-height:1.5}
+.opt.sel{border:2px solid #0b3d5e;background:#eef4f7}
+.opt input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:#0b3d5e}
+.opt .txt{flex:1}
+.opt .txt b{font-size:16px;display:block;color:#0b3d5e}
+.opt .txt span{font-size:13px;color:#777;display:block;margin-top:2px}
+.opt .p{text-align:right;flex-shrink:0}
+.opt .p b{font-size:17px;color:#0b3d5e}
+.save{color:#0aa872;font-size:12px;font-weight:700;display:block;margin-top:2px}
+label{font-size:13px;font-weight:700;color:#555;display:block;margin:18px 0 6px}
+input,select{width:100%;padding:14px;margin:0;border:1px solid #ddd;border-radius:10px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#0b3d5e}
+.del{border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin:18px 0;line-height:1.6}
+.del b{font-size:15px;color:#0b3d5e} .del span{font-size:13px;color:#777}
+.row{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:14px;line-height:1.5}
+.total{border-top:1px dashed #ddd;padding-top:16px;margin-top:16px;font-weight:800;font-size:18px;color:#0b3d5e}
+.btn{width:100%;padding:16px;background:#0aa872;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px;letter-spacing:.3px}
+.trust{text-align:center;font-size:12px;color:#777;margin-top:14px;line-height:1.8}
+.badge{display:inline-block;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;margin:4px 4px 0 0;color:#0b3d5e}
+.sec{font-size:13px;color:#555;margin-top:18px;line-height:1.6}
+@media(max-width:800px){.wrap{flex-direction:column;padding:0 12px}.card{padding:20px}}
+</style></head>
+<body>
+<div class="top">MediKart<span>100% Secure and Authorized Pharmacy</span></div>
+<div class="steps"><b>Cart</b> &nbsp; > &nbsp; <b>Address</b> &nbsp; > &nbsp; <b>Payment</b> &nbsp; > &nbsp; Done</div>
+
+<div class="wrap">
+<div class="card">
+<h3>PAYMENT METHOD</h3>
+<div class="off">Rs. 22 OFF on Pay Online</div>
+
+<label class="opt sel" onclick="sel(this,'cod')"><input type="radio" name="pay" checked><div class="txt"><b>Cash on Delivery</b><span>Pay when your medicine arrives</span></div><div class="p"><b id="codPrice">Rs. 0</b></div></label>
+<label class="opt" onclick="sel(this,'online')"><input type="radio" name="pay"><div class="txt"><b>Pay Online</b><span>UPI, GPay, PhonePe, Card</span><span>Extra discount with bank offers</span></div><div class="p"><b id="onPrice">Rs. 0</b><span class="save">Save Rs. 22</span></div></label>
+<label class="opt" onclick="sel(this,'later')"><input type="radio" name="pay"><div class="txt"><b>MediKart Pay Later</b><span>Pay by 3rd Jan</span></div><div class="p"><b id="laterPrice">Rs. 0</b><span class="save">Save Rs. 62</span></div></label>
+
+<h3 style="margin-top:28px">DELIVERY DETAILS</h3>
+<label>Delivery Country</label><select><option>India</option><option>United Kingdom</option><option>USA</option></select>
+<label>Full Name</label><input id="name" placeholder="Enter your full name">
+<label>Full Address</label><input id="addr" placeholder="House, Street, City, Pincode">
+<label>Phone Number</label><input id="phone" placeholder="Enter phone number">
+<div class="del"><b>Free Fast Delivery - Rs. 0.00</b><br><span>30 Mins Delivery in Nashik</span></div>
+<label>Select Your Preferred Delivery Date</label><input type="date" id="ddate">
+<div class="sec">Licensed Pharmacy &nbsp; | &nbsp; Genuine Medicines &nbsp; | &nbsp; 100% Secure Payments</div>
+</div>
+
+<div class="card side">
+<h3>PRICE DETAILS</h3>
+<div id="items"></div>
+<div class="row"><span>Sub Total</span><span id="sub">Rs. 0</span></div>
+<div class="row" style="color:#0aa872"><span>Discount</span><span id="disc">- Rs. 0</span></div>
+<div class="row"><span>Delivery</span><span>Rs. 0.00 - FREE</span></div>
+<div class="row"><span>Online Discount</span><span id="onDisc">- Rs. 0</span></div>
+<div class="row total"><span>TOTAL</span><span id="topay">Rs. 0</span></div>
+<button class="btn" onclick="placeOrder()">PROCEED TO CHECKOUT</button>
+<p style="text-align:center;font-size:13px;color:#555;margin:16px 0 0">or Pay with UPI</p>
+<p style="font-size:12px;font-weight:800;margin:20px 0 6px;color:#0b3d5e">WE ACCEPT</p>
+<div><span class="badge">VISA</span><span class="badge">Mastercard</span><span class="badge">UPI</span><span class="badge">RuPay</span><span class="badge">NetBanking</span></div>
+<div class="trust">Safe and Secure Payments<br>Licensed by Govt. of India - MediKart Pvt. Ltd.<br>Easy Returns - 24x7 Support</div>
+</div>
+</div>
+
+<script>
+let cart=JSON.parse(localStorage.getItem('medikart_cart')||localStorage.getItem('cart')||'[]');
+let total=0,mrp=0,html='';
+if(!cart.length){cart=[{name:'Vitamin C + Zinc',price:199,mrp:299,qty:1}]}
+cart.forEach(i=>{let p=i.price||199,q=i.qty||1; total+=p*q; mrp+=(i.mrp||299)*q; html+=`<div class="row"><span>${i.name} x ${q}</span><span>Rs. ${p*q}</span></div>`});
+document.getElementById('items').innerHTML=html;
+document.getElementById('sub').innerText='Rs. '+mrp;
+document.getElementById('disc').innerText='- Rs. '+(mrp-total);
+document.getElementById('ddate').value=new Date().toISOString().split('T')[0];
+let mode='cod';
+function sel(el,m){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); el.querySelector('input').checked=true; mode=m; update();}
+function update(){let pay=total, disc=0; if(mode=='online'){pay-=22; disc=22;} if(mode=='later'){pay-=62; disc=62;} document.getElementById('onDisc').innerText='- Rs. '+disc; document.getElementById('topay').innerText='Rs. '+pay; document.getElementById('codPrice').innerText='Rs. '+total; document.getElementById('onPrice').innerText='Rs. '+(total-22); document.getElementById('laterPrice').innerText='Rs. '+(total-62);}
+update();
+function placeOrder(){
+  if(!document.getElementById('name').value){alert('Please enter Name');return;}
+  localStorage.setItem('last_order_id','MK'+Math.floor(100000+Math.random()*900000));
+  localStorage.setItem('last_date',document.getElementById('ddate').value);
+  localStorage.setItem('last_name',document.getElementById('name').value);
+  localStorage.setItem('last_pay',mode=='online'?'Pay Online':mode=='later'?'MediKart Pay Later':'Cash on Delivery');
+  localStorage.setItem('last_total',document.getElementById('topay').innerText);
+  localStorage.removeItem('medikart_cart'); localStorage.removeItem('cart');
+  location.href='success.html';
+}
+</script>
+</body></html>

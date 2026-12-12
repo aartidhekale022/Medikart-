@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart - MediKart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+  body{ background:#F0F4F8; display:flex; flex-direction:column; min-height:100vh; }
+  .main-content{ flex:1; }
+
+  /* CART - TUZACH CODE */
+  .cart-wrap{ max-width:1100px; margin:20px auto; padding:0 16px; display:flex; gap:18px; align-items:flex-start; }
+  .cart-left{ flex:1; background:white; padding:24px; border-radius:12px; min-width:0; }
+  .cart-right{ width:320px; background:white; padding:20px; border-radius:12px; flex:none; }
+  .empty-box{ display:flex; gap:24px; align-items:center; }
+  .empty-box img{ width:200px; }
+  .empty-box h2{ font-size:23px; color:#0A2540; }
+  .empty-box p{ color:#555; margin:6px 0 14px; }
+  .sign-btn{ background:#00A896; color:white; border:none; padding:10px 20px; border-radius:20px; font-weight:600; cursor:pointer; }
+  .signup-btn{ background:white; border:1px solid #888; padding:9px 18px; border-radius:20px; cursor:pointer; margin-left:8px; }
+
+  /* CART ITEM - PHOTO ANI TEXT OVERLAP HONAR NAHI */
+  .cart-item{ display:flex; gap:18px; padding:16px 0; border-bottom:1px solid #eee; align-items:flex-start; overflow:hidden; }
+  .cart-item img{ width:110px; height:110px; object-fit:cover; border-radius:8px; flex:none; flex-shrink:0; }
+  .cart-info{ flex:1; min-width:0; overflow:hidden; }
+  .cart-info h3{ font-size:16px; line-height:1.4; white-space:normal; word-break:break-word; }
+
+  /* DISCARD - TEAL #00E5C0, RED NAKO */
+  .discard-btn{ background:#00E5C0; color:#0A2540; border:none; padding:8px 20px; border-radius:20px; font-weight:700; font-size:13px; cursor:pointer; margin-top:10px; }
+  .discard-btn:hover{ background:#00c9a8; }
+
+  .bill-line{ display:flex; justify-content:space-between; margin:8px 0; font-size:14px; }
+  .bill-line.total{ font-weight:800; font-size:18px; }
+  .checkout-btn{ background:#00A896; color:white; border:none; padding:13px; width:100%; border-radius:8px; font-weight:700; cursor:pointer; margin-top:12px; }
+  .note{ max-width:1100px; margin:0 auto; padding:0 16px 10px; font-size:12px; color:#555; line-height:1.5; }
+  .reco{ text-align:center; font-weight:800; font-size:20px; margin:22px 0; }
+
+  /* FOOTER LA KHALI SPACE */
+  .big-footer{ padding-bottom:30px !important; }
+  .footer-bottom{ padding-bottom:10px !important; }
+  .footer-copy{ padding-bottom:10px !important; }
+
+  @media(max-width:850px){ .cart-wrap{ flex-direction:column; } .cart-right{ width:100%; } .empty-box{ flex-direction:column; text-align:center; } }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER - INDEX SARKHA SAME ===== -->
+<header class="navbar">
+  <a href="index.html" class="logo-text">Medi<span>Kart</span></a>
+  <div class="nav-deliver"><i class="fa-solid fa-location-dot"></i><div><small>Deliver to Kalyan</small><b>Update location</b></div></div>
+  <div class="nav-search"><select><option>All</option><option>Medicines</option><option>Baby Care</option></select><input id="searchInput" placeholder="Search Medicines..."><button><i class="fa-solid fa-magnifying-glass"></i></button></div>
+  <div class="nav-right">
+    <div class="nav-icon-btn"><i class="fa-solid fa-camera"></i> Upload</div>
+    <a href="cart.html" class="nav-icon-btn"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cartCount">0</span></a>
+    <a href="login.html" class="nav-icon-btn"><i class="fa-solid fa-circle-user"></i> Log In</a>
+  </div>
+</header>
+
+<div class="sub-nav"><span>☰ All</span><span>Today's Deals</span><span>Fever</span><span>Cold & Cough</span><span>Vitamins</span><span>Baby Care</span><span>Devices</span><span>Customer Service</span></div>
+
+<div class="main-content">
+<div class="cart-wrap">
+  <div class="cart-left" id="cartLeft"></div>
+  <div class="cart-right" id="cartRight" style="display:none"></div>
+</div>
+<p class="note">The price and availability of items at MediKart are subject to change. The shopping cart is a temporary place to store a list of your items.</p>
+<div class="reco">See personalized recommendations</div>
+</div>
+
+<!-- ===== FOOTER - HOME SARKHA SAME - FAKT EKDA ===== -->
+<div class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">Back to top</div>
+
+<footer class="big-footer">
+  <div class="footer-cols">
+    <div>
+      <h4>Get to Know Us</h4>
+      <a href="#">About MediKart</a>
+      <a href="#">Careers</a>
+      <a href="#">Press Releases</a>
+      <a href="#">MediKart Science</a>
+      <a href="#">Our Pharmacies</a>
+    </div>
+    <div>
+      <h4>Connect with Us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">WhatsApp</a>
+    </div>
+    <div>
+      <h4>Shop with Us</h4>
+      <a href="#">Order Medicines</a>
+      <a href="#">Upload Prescription</a>
+      <a href="#">Baby Care</a>
+      <a href="#">Health Devices</a>
+      <a href="#">Vitamins & Supplements</a>
+      <a href="#">Today's Deals</a>
+      <a href="#">Sell on MediKart</a>
+    </div>
+    <div>
+      <h4>Let Us Help You</h4>
+      <a href="#">Your Account</a>
+      <a href="#">Returns Centre</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">100% Genuine Medicines</a>
+      <a href="#">MediKart App Download</a>
+      <a href="#">Help / Customer Care</a>
+    </div>
+  </div>
+
+  <hr class="footer-line">
+
+  <div class="footer-mid">
+    <a href="index.html" class="footer-logo">Medi<span>Kart</span></a>
+    <button class="footer-btn">🌐 English</button>
+    <button class="footer-btn">🇮🇳 Kalyan, India</button>
+  </div>
+
+  <div class="footer-bottom">
+    <div><b>MediKart Pharmacy</b><span>Licensed & Genuine Medicines</span></div>
+    <div><b>Lab Tests</b><span>Book Blood Tests at Home</span></div>
+    <div><b>Health Blog</b><span>Tips for Healthy Life</span></div>
+    <div><b>MediKart Care</b><span>24x7 Pharmacist Support</span></div>
+  </div>
+
+  <p class="footer-copy">© 2026 MediKart - Kalyan, Maharashtra | 100% Genuine Medicines Delivered in 30 Mins</p>
+</footer>
+
+<script>
+function getCart(){return JSON.parse(localStorage.getItem("medikart_cart")||"[]")}
+function save(c){localStorage.setItem("medikart_cart",JSON.stringify(c)); renderCart();}
+function renderCart(){
+  let cart=getCart(); let left=document.getElementById("cartLeft"); let right=document.getElementById("cartRight");
+  document.getElementById("cartCount").innerText = cart.reduce((a,b)=>a+b.qty,0);
+  if(cart.length==0){
+    right.style.display="none";
+    left.innerHTML=`<div class="empty-box"><img src="https://m.media-amazon.com/images/G/31/cart/empty/kettle-desaturated._CB424694257_.svg"><div><h2>Your MediKart Cart is empty</h2><p>Shop today's deals</p><button class="sign-btn" onclick="window.location.href='login.html'">Sign in to your account</button><button class="signup-btn" onclick="window.location.href='login.html'">Sign up now</button></div></div>`;
+    return;
+  }
+  right.style.display="block";
+  let html=`<h2 style="font-size:24px;border-bottom:1px solid #ddd;padding-bottom:12px">Shopping Cart</h2>`;
+  let total=0, mrpTotal=0;
+  cart.forEach((p,i)=>{
+    total+=p.price*p.qty; mrpTotal+=p.mrp*p.qty;
+    html+=`<div class="cart-item"><img src="${p.img}"><div class="cart-info"><h3>${p.name}</h3><p style="color:#666;font-size:13px">${p.comp}</p><p style="color:#00A896;font-size:13px;margin-top:4px">In Stock</p><button class="discard-btn" onclick="removeItem(${i})">Discard</button></div><b>₹${p.price*p.qty}</b></div>`;
+  });
+  html+=`<p style="text-align:right;font-size:18px;margin-top:12px">Subtotal (${cart.reduce((a,b)=>a+b.qty,0)} items): <b>₹${total}</b></p>`;
+  left.innerHTML=html;
+  let delivery = total>=500?0:40;
+  right.innerHTML=`<h3>Bill Details</h3><div class="bill-line"><span>MRP Total</span><span>₹${mrpTotal}</span></div><div class="bill-line" style="color:#00A896;font-weight:700"><span>You Save</span><span>- ₹${mrpTotal-total}</span></div><div class="bill-line"><span>Delivery</span><span>${delivery==0?'FREE':'₹'+delivery}</span></div><hr><div class="bill-line total"><span>To Pay</span><span>₹${total+delivery}</span></div><button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Buy</button>`;
+}
+function removeItem(i){ let c=getCart(); c.splice(i,1); save(c); }
+renderCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediKart - Online Medicine Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo-text" style="text-decoration:none;color:white;">Medi<span>Kart</span></a>
+  <div class="nav-deliver">
+    <i class="fa-solid fa-location-dot"></i>
+    <div><small>Deliver to Kalyan</small><b>Update location</b></div>
+  </div>
+  <div class="nav-search">
+    <select><option>All</option><option>Medicines</option><option>Baby Care</option></select>
+    <input id="searchInput" placeholder="Search Medicines..." oninput="filterProducts()">
+    <button onclick="filterProducts()"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icon-btn" onclick="alert('Upload Prescription - Coming Soon')"><i class="fa-solid fa-camera"></i>Upload</div>
+    <a href="cart.html" class="nav-icon-btn" style="text-decoration:none;color:white;"><i class="fa-solid fa-cart-shopping"></i>Cart <span id="cartCount">0</span></a>
+    <a href="login.html" class="nav-icon-btn" style="text-decoration:none;color:white;"><i class="fa-solid fa-circle-user"></i>Log In</a>
+  </div>
+</header>
+
+<div class="sub-nav">
+  <span>☰ All</span><span>Today's Deals</span><span>Fever</span><span>Cold & Cough</span><span>Vitamins</span><span>Baby Care</span><span>Devices</span><span>Customer Service</span>
+</div>
+
+<div class="hero">
+  <h1>Medicines Delivered in 30 Mins!</h1>
+  <p>Get 25% OFF on First Order | Free Delivery Above ₹500</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Order Now →</button>
+</div>
+
+<div class="cat-row">
+  <div class="cat active" onclick="filterCat('All',this)"><i class="fa-solid fa-border-all"></i> All</div>
+  <div class="cat" onclick="filterCat('Fever',this)"><i class="fa-solid fa-temperature-high"></i> Fever</div>
+  <div class="cat" onclick="filterCat('Cold & Cough',this)"><i class="fa-solid fa-head-side-cough"></i> Cold & Cough</div>
+  <div class="cat" onclick="filterCat('Vitamins',this)"><i class="fa-solid fa-pills"></i> Vitamins</div>
+  <div class="cat" onclick="filterCat('Baby Care',this)"><i class="fa-solid fa-baby"></i> Baby Care</div>
+  <div class="cat" onclick="filterCat('Devices',this)"><i class="fa-solid fa-stethoscope"></i> Devices</div>
+  <div class="cat" onclick="filterCat('Personal Care',this)"><i class="fa-solid fa-pump-soap"></i> Personal Care</div>
+</div>
+
+<div class="shop" id="shop"></div>
+
+<div class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">Back to top</div>
+<footer class="big-footer">
+  <div class="footer-cols">
+    <div><h4>Get to Know Us</h4><a href="#">About MediKart</a><a href="#">Careers</a><a href="#">Press Releases</a><a href="#">MediKart Science</a><a href="#">Our Pharmacies</a></div>
+    <div><h4>Connect with Us</h4><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp</a></div>
+    <div><h4>Shop with Us</h4><a href="#">Order Medicines</a><a href="#">Upload Prescription</a><a href="#">Baby Care</a><a href="#">Health Devices</a><a href="#">Vitamins & Supplements</a><a href="#">Today's Deals</a><a href="#">Sell on MediKart</a></div>
+    <div><h4>Let Us Help You</h4><a href="#">Your Account</a><a href="#">Returns Centre</a><a href="#">Track Your Order</a><a href="#">100% Genuine Medicines</a><a href="#">MediKart App Download</a><a href="#">Help / Customer Care</a></div>
+  </div>
+  <hr class="footer-line">
+  <div class="footer-mid"><a href="index.html" class="footer-logo">Medi<span>Kart</span></a><button class="footer-btn">🌐 English</button><button class="footer-btn">🇮🇳 Kalyan, India</button></div>
+  <div class="footer-bottom">
+    <div><b>MediKart Pharmacy</b><span>Licensed &amp; Genuine Medicines</span></div>
+    <div><b>Lab Tests</b><span>Book Blood Tests at Home</span></div>
+    <div><b>Health Blog</b><span>Tips for Healthy Life</span></div>
+    <div><b>MediKart Care</b><span>24x7 Pharmacist Support</span></div>
+  </div>
+  <p class="footer-copy">© 2026 MediKart - Kalyan, Maharashtra | 100% Genuine Medicines Delivered in 30 Mins</p>
+</footer>
+
+<script>
+let products=[
+ {name:"Paracetamol 650mg - 15 Tablets", comp:"MediKart Pharma", price:35, mrp:50, cat:"Fever", img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400", pres:"Prescription Required"},
+ {name:"Vitamin C + Zinc Chewable - 20 Tablets", comp:"HealthVit", price:199, mrp:299, cat:"Vitamins", img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400", pres:"No Prescription"},
+ {name:"Cough Syrup - Honey & Tulsi 100ml", comp:"AyurCare", price:85, mrp:120, cat:"Cold & Cough", img:"https://images.boldsky.com/webp/img/2020/07/25-1495713176-cough-1594993151.jpg", pres:"No Prescription"},
+ {name:"Digital Thermometer - Fast Reading", comp:"MediDevices", price:149, mrp:249, cat:"Devices", img:"https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=400", pres:"No Prescription"},
+ {name:"Baby Diapers - Pack of 20", comp:"BabySoft", price:299, mrp:449, cat:"Baby Care", img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400", pres:"No Prescription"},
+ {name:"Multivitamin Syrup 200ml", comp:"HealthVit", price:145, mrp:195, cat:"Vitamins", img:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400", pres:"No Prescription"},
+ {name:"Sanitary Pads - Ultra Thin, Pack of 12", comp:"CareFree", price:129, mrp:199, cat:"Personal Care", img:"https://becausemarket.com/cdn/shop/files/Overnight-Pads-4th_093c00be-a6df-41fe-8f8a-111e4ab32151.jpg?v=1709167473&width=700", pres:"No Prescription"},
+ {name:"Hand Sanitizer 500ml - 99.9% Germ Protection", comp:"MediKart Pharma", price:99, mrp:180, cat:"Personal Care", img:"https://www.packleaderusa.com/hubfs/03-Images/Blogs/Header_Blog_HandSanitizerLabeling_LabelingExample.jpg", pres:"No Prescription"},
+];
+let curCat="All";
+function render(){
+  let q=document.getElementById("searchInput").value.toLowerCase();
+  let shop=document.getElementById("shop");
+  shop.innerHTML="";
+  products.filter(p=>(curCat=="All"||p.cat==curCat) && p.name.toLowerCase().includes(q)).forEach((p)=>{
+    let realIndex = products.indexOf(p);
+    let off=Math.round((1-p.price/p.mrp)*100);
+    let tagClass = p.pres=="No Prescription" ? "tag green-tag" : "tag";
+    shop.innerHTML+=`<div class="box" onclick="openProduct(${realIndex})" style="cursor:pointer"><img src="${p.img}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400'"><h3>${p.name}</h3><div class="comp">${p.comp}</div><div class="${tagClass}">${p.pres}</div><div class="price-row"><span class="price">₹${p.price}</span><span class="mrp">₹${p.mrp}</span><span class="off">${off}% off</span></div><button class="add-btn" onclick="event.stopPropagation(); addToCart(${realIndex})"><i class="fa-solid fa-cart-plus"></i>Add to Cart</button></div>`;
+  });
+}
+function filterCat(c,el){ curCat=c; document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active")); el.classList.add("active"); render(); }
+function filterProducts(){ render(); }
+function openProduct(i){
+  localStorage.setItem("medikart_selected", JSON.stringify(products[i]));
+  location.href='product.html';
+}
+function addToCart(i){
+  let cart=JSON.parse(localStorage.getItem("medikart_cart")||"[]");
+  let ex=cart.find(x=>x.name==products[i].name);
+  if(ex) ex.qty++; else cart.push({...products[i], qty:1});
+  localStorage.setItem("medikart_cart",JSON.stringify(cart));
+  updateCount(); alert("Added to Cart!");
+}
+function updateCount(){ let c=JSON.parse(localStorage.getItem("medikart_cart")||"[]"); document.getElementById("cartCount").innerText=c.reduce((a,b)=>a+b.qty,0); }
+render(); updateCount();
+</script>
+</body>
+</html>

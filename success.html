@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><title>Order Success - MediKart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6f5;font-family:Segoe UI,Arial;text-align:center}
+.top{background:#0b3d5e;color:#fff;padding:18px;font-size:24px;font-weight:800}
+.box{max-width:500px;margin:30px auto;background:#fff;padding:32px;border-radius:16px;box-shadow:0 4px 16px #0001}
+.tick{width:70px;height:70px;background:#0aa872;color:#fff;border-radius:50%;font-size:38px;line-height:70px;margin:0 auto 16px}
+h2{margin:8px 0;color:#0b3d5e} p{color:#666;line-height:1.6}
+.row{display:flex;justify-content:space-between;margin:12px 0;font-size:14px}
+.row b{color:#0b3d5e}
+.btn{display:block;padding:14px;background:#0aa872;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;width:100%;margin-top:20px;cursor:pointer;text-decoration:none}
+.btn2{background:#fff;color:#0b3d5e;border:2px solid #0b3d5e}
+</style></head>
+<body>
+<div class="top">MediKart</div>
+<div class="box">
+<div class="tick">✓</div>
+<h2>Order Placed Successfully!</h2>
+<p>Thank You, <b id="cname">Customer</b><br>Your Medicines will be delivered soon.</p>
+<div class="row"><span>Order ID</span><b id="oid">MK123456</b></div>
+<div class="row"><span>Delivery Date</span><b id="ddate">Today</b></div>
+<div class="row"><span>Payment</span><b id="pay">Cash on Delivery</b></div>
+<div class="row"><span>Total Paid</span><b id="total">Rs. 0</b></div>
+<a class="btn" href="index.html">Continue Shopping</a>
+<a class="btn btn2" href="index.html">Track Order</a>
+<p style="font-size:12px">Licensed Pharmacy - MediKart Pvt. Ltd.<br>Need Help? 24x7 Support</p>
+</div>
+<script>
+document.getElementById('oid').innerText = localStorage.getItem('last_order_id') || 'MK123456';
+document.getElementById('ddate').innerText = localStorage.getItem('last_date') || 'Today';
+document.getElementById('pay').innerText = localStorage.getItem('last_pay') || 'Cash on Delivery';
+document.getElementById('total').innerText = localStorage.getItem('last_total') || 'Rs. 0';
+document.getElementById('cname').innerText = localStorage.getItem('last_name') || 'Customer';
+</script>
+</body></html>
